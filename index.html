@@ -270,6 +270,8 @@ img{-webkit-user-drag:none;user-select:none;-webkit-user-select:none}
 /* links */
 .lnote{margin:-22px 0 22px;font-size:.92rem}
 .links{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+.lk b{overflow-wrap:anywhere}.lk small{display:block}
+@media (max-width:1280px){.links{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .lk{display:flex;align-items:center;gap:16px;padding:22px;transition:transform .8s var(--glide)}
 .lk:hover{transform:translateY(-2px)}
 .lk .ic{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:#fff;font-weight:900;flex:none;transition:background .3s}
