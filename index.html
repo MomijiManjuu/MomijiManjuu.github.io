@@ -156,8 +156,8 @@ img{-webkit-user-drag:none;user-select:none;-webkit-user-select:none}
 .news{position:relative;background:#2a170c;color:var(--foam);overflow:hidden}
 .news::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 120% at 85% 50%,rgba(226,112,42,.28),transparent 70%);pointer-events:none}
 .tick{background:var(--or);color:#fff;overflow:hidden;white-space:nowrap;font-family:"Barlow Condensed";font-weight:700;letter-spacing:.2em;font-size:.82rem}
-.tk{display:inline-flex;animation:tick 40s linear infinite;padding:7px 0}
-.tk span{padding:0 28px;position:relative}.tk span::after{content:"◆";position:absolute;right:-6px;font-size:.6em;top:.35em;opacity:.7}
+.tk{display:inline-flex;animation:tick 30s linear infinite;padding:7px 0}
+.tk span{padding:0 14px;position:relative}.tk span::after{content:"◆";position:absolute;right:-4px;font-size:.6em;top:.35em;opacity:.7}
 @keyframes tick{to{transform:translateX(-50%)}}
 .nb{position:relative;display:grid;grid-template-columns:1.2fr auto auto;align-items:center;gap:48px;padding-top:44px;padding-bottom:48px}
 .news .tag{display:inline-flex;align-items:center;gap:10px;font-family:"Barlow Condensed";font-weight:700;letter-spacing:.3em;color:var(--or2);font-size:.95rem}
@@ -186,9 +186,9 @@ img{-webkit-user-drag:none;user-select:none;-webkit-user-select:none}
 .saleside.l{left:calc((var(--edge) + var(--rail) - 34px)/2)}.saleside.r{right:calc((var(--edge) + var(--rail) - 34px)/2)}
 @media (min-width:1560px){.saleside{--rail:84px}}
 #new.in .saleside{opacity:1}
-.ss{position:absolute;left:0;right:0;top:0;display:flex;flex-direction:column;align-items:center;writing-mode:vertical-rl;animation:ssdown 18s linear infinite;font-weight:900;font-size:.85rem;letter-spacing:.2em;white-space:nowrap}
+.ss{position:absolute;left:0;right:0;top:0;display:flex;flex-direction:column;align-items:center;animation:ssdown 18s linear infinite;font-weight:900;font-size:.85rem;letter-spacing:.2em;white-space:nowrap}
 .saleside.r .ss{animation-duration:21s}
-.ss span{padding:5px 0;position:relative}.ss span::after{content:"◆";display:block;font-size:.55em;opacity:.75;padding-top:5px}
+.ss span{writing-mode:vertical-rl;display:flex;align-items:center;padding:5px 0;position:relative}.ss span::after{content:"◆";display:inline-block;font-size:.55em;opacity:.75;padding-top:5px}
 .ss span:nth-child(3n+2){font-family:"Barlow Condensed";font-weight:700;letter-spacing:.3em}
 @keyframes ssdown{from{transform:translateY(-50%)}to{transform:translateY(0)}}
 @media (min-width:1280px){.saleside{display:block}}
@@ -404,7 +404,7 @@ footer .en{color:var(--or);margin-bottom:6px}
 </header>
 
 <section class="news" id="news" aria-label="お知らせ">
-  <div class="tick" aria-hidden="true"><div class="tk"><span>NEW RELEASE</span><span>KC式ヘアブラシ＆ドライヤー</span><span>12.12 ON SALE</span><span>初回セール ¥1,000</span><span>NEW RELEASE</span><span>KC式ヘアブラシ＆ドライヤー</span><span>12.12 ON SALE</span><span>初回セール ¥1,000</span></div></div>
+  <div class="tick" aria-hidden="true"><div class="tk"><span>NEW RELEASE</span><span>KC式ヘアブラシ＆ドライヤー</span><span>12.12 ON SALE</span><span>初回セール ¥1,000</span><span>NEW RELEASE</span><span>KC式ヘアブラシ＆ドライヤー</span><span>12.12 ON SALE</span><span>初回セール ¥1,000</span><span>NEW RELEASE</span><span>KC式ヘアブラシ＆ドライヤー</span><span>12.12 ON SALE</span><span>初回セール ¥1,000</span><span>NEW RELEASE</span><span>KC式ヘアブラシ＆ドライヤー</span><span>12.12 ON SALE</span><span>初回セール ¥1,000</span><span>NEW RELEASE</span><span>KC式ヘアブラシ＆ドライヤー</span><span>12.12 ON SALE</span><span>初回セール ¥1,000</span><span>NEW RELEASE</span><span>KC式ヘアブラシ＆ドライヤー</span><span>12.12 ON SALE</span><span>初回セール ¥1,000</span><span>NEW RELEASE</span><span>KC式ヘアブラシ＆ドライヤー</span><span>12.12 ON SALE</span><span>初回セール ¥1,000</span><span>NEW RELEASE</span><span>KC式ヘアブラシ＆ドライヤー</span><span>12.12 ON SALE</span><span>初回セール ¥1,000</span></div></div>
   <div class="wrap nb">
     <div class="nh">
       <p class="tag"><i></i>NEWS</p>
