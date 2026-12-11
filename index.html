@@ -180,6 +180,20 @@ img{-webkit-user-drag:none;user-select:none;-webkit-user-select:none}
 @media (max-width:980px){.nb{grid-template-columns:1fr;gap:26px;padding-top:32px;padding-bottom:36px}.news.done .nb{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.news .nh,.news .cd,.news .btn{opacity:1;transform:none}}
 
+/* sale side strips */
+#new{position:relative;overflow:hidden}
+.saleside{--edge:max(28px,calc((100% - 1360px)/2 + 28px));--rail:0px;position:absolute;top:0;bottom:0;width:34px;background:#c4262e;color:#fff;overflow:hidden;display:none;z-index:0;box-shadow:0 0 0 1px rgba(0,0,0,.05),0 10px 30px -10px rgba(140,20,20,.5);opacity:0;transition:opacity 1.2s var(--ease) .4s}
+.saleside.l{left:calc((var(--edge) + var(--rail) - 34px)/2)}.saleside.r{right:calc((var(--edge) + var(--rail) - 34px)/2)}
+@media (min-width:1560px){.saleside{--rail:84px}}
+#new.in .saleside{opacity:1}
+.ss{position:absolute;left:0;right:0;top:0;display:flex;flex-direction:column;align-items:center;writing-mode:vertical-rl;animation:ssdown 36s linear infinite;font-weight:900;font-size:.85rem;letter-spacing:.2em;white-space:nowrap}
+.saleside.r .ss{animation-duration:42s}
+.ss span{padding:18px 0;position:relative}.ss span::after{content:"◆";display:block;font-size:.55em;opacity:.75;padding-top:18px}
+.ss span:nth-child(3n+2){font-family:"Barlow Condensed";font-weight:700;letter-spacing:.3em}
+@keyframes ssdown{from{transform:translateY(-50%)}to{transform:translateY(0)}}
+@media (min-width:1280px){.saleside{display:block}}
+.saleover .saleside{display:none!important}
+
 /* new release */
 .rel{display:grid;grid-template-columns:1.15fr 1fr}
 .rel .pics{position:relative;aspect-ratio:1/1;overflow:hidden;background:#1d130d}
@@ -378,7 +392,7 @@ footer .en{color:var(--or);margin-bottom:6px}
     <span class="scene" id="scene">
     <img class="s3" src="img/ring.jpg" alt="">
     <img class="s2" src="img/bar.jpg" alt="">
-    <span class="s1"><img src="img/brush.jpg" alt="新作 KC式ヘアブラシ＆ドライヤー"></span><em class="en">New</em>
+    <span class="s1"><img src="img/brush.jpg?v=2" alt="新作 KC式ヘアブラシ＆ドライヤー"></span><em class="en">New</em>
     </span>
   </a>
   <div class="facts"><div class="wrap">
@@ -405,18 +419,18 @@ footer .en{color:var(--or);margin-bottom:6px}
   </div>
 </section>
 
-<section id="new" class="reveal"><div class="wrap">
+<section id="new" class="reveal"><div class="saleside l" aria-hidden="true"><div class="ss"><span>初回セール ¥1,000</span><span>FIRST SALE</span><span>12/18まで</span><span>初回セール ¥1,000</span><span>FIRST SALE</span><span>12/18まで</span><span>初回セール ¥1,000</span><span>FIRST SALE</span><span>12/18まで</span><span>初回セール ¥1,000</span><span>FIRST SALE</span><span>12/18まで</span></div></div><div class="saleside r" aria-hidden="true"><div class="ss"><span>初回セール ¥1,000</span><span>FIRST SALE</span><span>12/18まで</span><span>初回セール ¥1,000</span><span>FIRST SALE</span><span>12/18まで</span><span>初回セール ¥1,000</span><span>FIRST SALE</span><span>12/18まで</span><span>初回セール ¥1,000</span><span>FIRST SALE</span><span>12/18まで</span></div></div><div class="wrap">
   <div class="sh"><h2 class="serif" data-scramble>新作<small>New Release</small></h2><div class="rule"><i></i><b></b></div></div>
   <article class="rel panel hud">
     <span class="c tl"></span><span class="c tr"></span><span class="c bl"></span><span class="c br"></span>
     <div class="gal">
     <div class="pics" id="pics">
-      <img class="on" src="img/brush.jpg" alt="KC式ヘアブラシ＆ドライヤー">
+      <img class="on" src="img/brush.jpg?v=2" alt="KC式ヘアブラシ＆ドライヤー">
       <img src="img/features.jpg" alt="できること">
       <img src="img/viewjack.jpg?v=2" alt="視界ジャック">
     </div>
     <div class="thumbs" id="dots">
-      <button class="on" aria-label="1枚目"><img src="img/brush.jpg" alt=""><i></i></button>
+      <button class="on" aria-label="1枚目"><img src="img/brush.jpg?v=2" alt=""><i></i></button>
       <button aria-label="2枚目"><img src="img/features.jpg" alt=""><i></i></button>
       <button aria-label="3枚目"><img src="img/viewjack.jpg?v=2" alt=""><i></i></button>
       <button class="vthumb" data-yt="MZLCaynZmoE" aria-label="紹介動画を再生"><img src="https://i.ytimg.com/vi/MZLCaynZmoE/hqdefault.jpg" alt=""><span class="play"></span></button>
@@ -554,7 +568,7 @@ new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){o.disconnect();setTim
       if(ph==='pre'){$('n-head').innerHTML='KC式ヘアブラシ＆ドライヤー<br><em>12月12日 発売</em>';$('n-lbl').textContent='発売まで';$('n-btn').firstChild.textContent='新作を見る';$('n-btn').href='#new';$('n-btn').removeAttribute('target')}
       else{$('n-head').innerHTML='KC式ヘアブラシ＆ドライヤー<br><em>好評発売中</em>';$('n-btn').firstChild.textContent='BOOTHで見る';$('n-btn').href='https://momijimanjuu.booth.pm/items/9320079';$('n-btn').target='_blank';$('n-btn').rel='noopener'}
       if(ph==='sale'){$('n-lbl').textContent='初回セール終了まで';$('n-sub').innerHTML='12/18まで初回セール ¥1,200 → <b>¥1,000</b>'}
-      if(ph==='done'){N.classList.add('done');$('n-sub').textContent='VRChat向けアバターギミック。BOOTHで販売中です。'}
+      if(ph==='done'){N.classList.add('done');document.body.classList.add('saleover');$('n-sub').textContent='VRChat向けアバターギミック。BOOTHで販売中です。'}
     }
     if(to){const t=Math.max(0,Math.floor((to-now)/1000));setTxt('d',p2(Math.floor(t/86400)));setTxt('h',p2(Math.floor(t%86400/3600)));setTxt('m',p2(Math.floor(t%3600/60)));setTxt('s',p2(t%60))}
     phase=ph};
