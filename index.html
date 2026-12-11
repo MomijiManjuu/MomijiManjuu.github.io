@@ -47,6 +47,21 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:6
 nav .brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:.95rem}
 nav .brand img{width:32px;height:32px;border-radius:50%}
 .menu{position:relative;display:flex;gap:6px}
+.burger{display:none;flex-direction:column;justify-content:center;gap:6px;width:44px;height:44px;padding:0 10px;margin-right:-10px;position:relative;z-index:62}
+.burger i{display:block;height:2px;background:var(--ink);border-radius:2px;transition:transform .6s var(--glide),opacity .4s,background .4s}
+.mopen .burger i{background:var(--foam)}
+.mopen .burger i:nth-child(1){transform:translateY(8px) rotate(45deg)}.mopen .burger i:nth-child(2){opacity:0}.mopen .burger i:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+.mnav{position:fixed;inset:0;z-index:49;background:#2a170c;color:var(--foam);display:flex;flex-direction:column;justify-content:center;padding:80px 28px 40px;clip-path:inset(0 0 100% 0);transition:clip-path .9s var(--snap);visibility:hidden}
+.mopen .mnav{clip-path:inset(0);visibility:visible}
+.mnav a{display:grid;grid-template-columns:40px 1fr auto;align-items:baseline;padding:16px 0;border-bottom:1px solid rgba(251,234,214,.15);font-size:1.25rem;font-weight:900;opacity:0;transform:translateY(18px);transition:opacity .7s var(--ease),transform .9s var(--glide)}
+.mnav a small{font-family:"Barlow Condensed";font-weight:700;color:var(--or2);font-size:.8rem;letter-spacing:.12em}
+.mnav a .en{font-size:.7rem;color:#b89a7e;letter-spacing:.2em;text-transform:uppercase;font-weight:400}
+.mnav a.mbuy{display:block;margin-top:28px;border:0;background:var(--or);color:#fff;text-align:center;font-size:1rem;padding:16px}
+.mopen .mnav a{opacity:1;transform:none}
+.mopen .mnav a:nth-child(1){transition-delay:.25s}.mopen .mnav a:nth-child(2){transition-delay:.3s}.mopen .mnav a:nth-child(3){transition-delay:.35s}.mopen .mnav a:nth-child(4){transition-delay:.4s}.mopen .mnav a:nth-child(5){transition-delay:.45s}.mopen .mnav a:nth-child(6){transition-delay:.5s}.mopen .mnav a:nth-child(7){transition-delay:.6s}
+.mopen{overflow:hidden}
+.mopen nav{background:transparent!important;border-color:transparent!important;backdrop-filter:none!important}
+.mopen nav .brand{color:var(--foam);position:relative;z-index:62}
 .menu a{position:relative;z-index:1;padding:6px 14px;font-size:.8rem;display:flex;gap:8px;align-items:baseline}
 .menu a small{color:var(--or);font-size:.62rem;letter-spacing:.1em}
 .menu .sel{position:absolute;top:0;height:100%;border:1.5px solid var(--ink);transition:left .7s var(--glide),width .7s var(--glide),opacity .5s;opacity:0;pointer-events:none}
@@ -195,6 +210,7 @@ img{-webkit-user-drag:none;user-select:none;-webkit-user-select:none}
 .saleover .saleside{display:none!important}
 
 .rel h3,.info h4,.news h2,.vc b{text-wrap:balance;word-break:auto-phrase}
+html{scroll-padding-top:64px}
 /* new release */
 .rel{display:grid;grid-template-columns:1.15fr 1fr}
 .rel .pics{position:relative;aspect-ratio:1/1;overflow:hidden;background:#1d130d}
@@ -331,6 +347,7 @@ footer .en{color:var(--or);margin-bottom:6px}
 
 @media (max-width:860px){
   .menu{display:none}
+  .burger{display:flex}
   .hero .wrap{grid-template-columns:1fr}
   .hero .txt{margin-top:12vh}
   .hero h1{white-space:normal}
@@ -373,7 +390,17 @@ footer .en{color:var(--or);margin-bottom:6px}
     <a href="#about"><small>04</small>About</a>
     <a href="#links"><small>05</small>Links</a>
   </div>
+  <button class="burger" id="burger" aria-label="メニューを開く" aria-expanded="false" aria-controls="mnav"><i></i><i></i><i></i></button>
 </div></nav>
+<div class="mnav" id="mnav" aria-hidden="true">
+  <a href="#news"><small>00</small>お知らせ<span class="en">News</span></a>
+  <a href="#new"><small>01</small>新作<span class="en">New</span></a>
+  <a href="#works"><small>02</small>販売中の作品<span class="en">Works</span></a>
+  <a href="#videos"><small>03</small>動画<span class="en">Videos</span></a>
+  <a href="#about"><small>04</small>このお店について<span class="en">About</span></a>
+  <a href="#links"><small>05</small>リンク<span class="en">Links</span></a>
+  <a class="mbuy" href="https://momijimanjuu.booth.pm/" target="_blank" rel="noopener">BOOTHショップへ →</a>
+</div>
 
 <header class="hero" id="top">
   <div class="wrap">
@@ -582,6 +609,14 @@ new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){o.disconnect();setTim
   document.addEventListener('click',e=>{const b=e.target.closest('[data-yt]');if(b&&b.dataset.yt){e.preventDefault();open(b.dataset.yt)}});
   const close=()=>d.close();$('vx').addEventListener('click',close);d.addEventListener('click',e=>{if(e.target===d)close()});
   d.addEventListener('close',()=>{f.src=''});})();
+
+/* ---------- mobile menu ---------- */
+(()=>{const b=$('burger'),m=$('mnav'),R=document.documentElement;
+  const set=o=>{R.classList.toggle('mopen',o);b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'メニューを閉じる':'メニューを開く');m.setAttribute('aria-hidden',!o)};
+  b.addEventListener('click',()=>set(!R.classList.contains('mopen')));
+  m.querySelectorAll('a').forEach(a=>a.addEventListener('click',e=>{const h=a.getAttribute('href');set(false);if(h.startsWith('#')){e.preventDefault();requestAnimationFrame(()=>{const t=document.querySelector(h);if(t)t.scrollIntoView({behavior:RM?'auto':'smooth'})})}}));
+  addEventListener('keydown',e=>{if(e.key==='Escape')set(false)});
+  matchMedia('(min-width:861px)').addEventListener('change',e=>{if(e.matches)set(false)});})();
 
 /* ---------- nav ---------- */
 const nav=$('nav');addEventListener('scroll',()=>nav.classList.toggle('solid',scrollY>40),{passive:true});
