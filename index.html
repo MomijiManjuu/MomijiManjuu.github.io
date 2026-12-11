@@ -152,6 +152,34 @@ img{-webkit-user-drag:none;user-select:none;-webkit-user-select:none}
 .hud>.c.br{bottom:-10px;right:-10px;border-bottom-width:2px;border-right-width:2px;transform:translate(-24px,-24px)}
 .in .hud>.c{opacity:1;transform:none}
 
+/* news band */
+.news{position:relative;background:#2a170c;color:var(--foam);overflow:hidden}
+.news::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 120% at 85% 50%,rgba(226,112,42,.28),transparent 70%);pointer-events:none}
+.tick{background:var(--or);color:#fff;overflow:hidden;white-space:nowrap;font-family:"Barlow Condensed";font-weight:700;letter-spacing:.2em;font-size:.82rem}
+.tk{display:inline-flex;animation:tick 40s linear infinite;padding:7px 0}
+.tk span{padding:0 28px;position:relative}.tk span::after{content:"◆";position:absolute;right:-6px;font-size:.6em;top:.35em;opacity:.7}
+@keyframes tick{to{transform:translateX(-50%)}}
+.nb{position:relative;display:grid;grid-template-columns:1.2fr auto auto;align-items:center;gap:48px;padding-top:44px;padding-bottom:48px}
+.news .tag{display:inline-flex;align-items:center;gap:10px;font-family:"Barlow Condensed";font-weight:700;letter-spacing:.3em;color:var(--or2);font-size:.95rem}
+.news .tag i{width:10px;height:10px;border-radius:50%;background:var(--or2);box-shadow:0 0 0 0 rgba(240,138,62,.7);animation:live 2.4s ease-out infinite}
+@keyframes live{0%{box-shadow:0 0 0 0 rgba(240,138,62,.7)}70%,100%{box-shadow:0 0 0 14px rgba(240,138,62,0)}}
+.news h2{font-size:clamp(1.6rem,2.8vw,2.4rem);font-weight:900;line-height:1.25;margin:10px 0 12px;color:#fff}
+.news h2 em{font-style:normal;color:var(--or2)}
+.news .sub{font-size:.95rem;color:#d9bfa3}.news .sub b{color:#fff;font-size:1.15em}
+.cd .lbl{font-size:.8rem;color:#b89a7e;margin-bottom:8px;letter-spacing:.1em}
+.dg{display:flex;align-items:flex-start;gap:10px}
+.dg>div{text-align:center;min-width:3.2ch}
+.dg b{display:block;font-family:"Barlow Condensed";font-weight:700;font-size:clamp(2.6rem,5vw,4.4rem);line-height:1;color:#fff;font-variant-numeric:tabular-nums;transition:opacity .5s var(--ease),transform .7s var(--glide)}
+.dg b.flip{opacity:.25;transform:translateY(-8px)}
+.dg small{display:block;font-size:.7rem;color:#b89a7e;margin-top:6px}
+.dg s{text-decoration:none;font-family:"Barlow Condensed";font-size:clamp(2rem,4vw,3.4rem);line-height:1;color:var(--or);opacity:.8}
+.news .btn{white-space:nowrap}
+.news.done .cd{display:none}.news.done .nb{grid-template-columns:1fr auto}
+.news .nh,.news .cd,.news .btn{opacity:0;transform:translateY(18px);transition:opacity 1.1s var(--ease),transform 1.4s var(--glide)}
+.news.in .nh,.news.in .cd,.news.in .btn{opacity:1;transform:none}.news.in .cd{transition-delay:.2s}.news.in .btn{transition-delay:.4s}
+@media (max-width:980px){.nb{grid-template-columns:1fr;gap:26px;padding-top:32px;padding-bottom:36px}.news.done .nb{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.news .nh,.news .cd,.news .btn{opacity:1;transform:none}}
+
 /* new release */
 .rel{display:grid;grid-template-columns:1.15fr 1fr}
 .rel .pics{position:relative;aspect-ratio:1/1;overflow:hidden;background:#1d130d}
@@ -317,12 +345,13 @@ footer .en{color:var(--or);margin-bottom:6px}
 </div></div>
 
 <aside class="rail l" aria-hidden="true"><span class="ln"></span><span class="v en">Caffeine Addict — <b>KC式</b></span><span class="ln"></span></aside>
-<aside class="rail r" id="rail"><a href="#top"><i></i>TOP</a><a href="#new"><i></i>01</a><a href="#works"><i></i>02</a><a href="#videos"><i></i>03</a><a href="#about"><i></i>04</a><a href="#links"><i></i>05</a></aside>
+<aside class="rail r" id="rail"><a href="#top"><i></i>TOP</a><a href="#news"><i></i>00</a><a href="#new"><i></i>01</a><a href="#works"><i></i>02</a><a href="#videos"><i></i>03</a><a href="#about"><i></i>04</a><a href="#links"><i></i>05</a></aside>
 
 <nav id="nav"><div class="wrap">
   <a class="brand" href="#top"><img src="img/icon.jpg" alt="">かふぇいんちゅうどくしゃ</a>
   <div class="menu en" id="menu">
     <span class="sel"></span>
+    <a href="#news"><small>00</small>News</a>
     <a href="#new"><small>01</small>New</a>
     <a href="#works"><small>02</small>Works</a>
     <a href="#videos"><small>03</small>Videos</a>
@@ -359,6 +388,22 @@ footer .en{color:var(--or);margin-bottom:6px}
     <div><small class="en">Shop</small><b>BOOTH</b><span>momijimanjuu.booth.pm</span></div>
   </div></div>
 </header>
+
+<section class="news" id="news" aria-label="お知らせ">
+  <div class="tick" aria-hidden="true"><div class="tk"><span>NEW RELEASE</span><span>KC式ヘアブラシ＆ドライヤー</span><span>12.12 ON SALE</span><span>初回セール ¥1,000</span><span>NEW RELEASE</span><span>KC式ヘアブラシ＆ドライヤー</span><span>12.12 ON SALE</span><span>初回セール ¥1,000</span></div></div>
+  <div class="wrap nb">
+    <div class="nh">
+      <p class="tag"><i></i>NEWS</p>
+      <h2 id="n-head">KC式ヘアブラシ＆ドライヤー<br><em>12月12日 発売</em></h2>
+      <p class="sub" id="n-sub">発売から12/18まで、初回セールで ¥1,200 → <b>¥1,000</b></p>
+    </div>
+    <div class="cd" id="cd">
+      <p class="lbl" id="n-lbl">発売まで</p>
+      <div class="dg"><div><b id="cd-d">00</b><small>日</small></div><s>:</s><div><b id="cd-h">00</b><small>時間</small></div><s>:</s><div><b id="cd-m">00</b><small>分</small></div><s>:</s><div><b id="cd-s">00</b><small>秒</small></div></div>
+    </div>
+    <a class="btn pri" id="n-btn" href="#new">新作を見る<span class="ar">→</span></a>
+  </div>
+</section>
 
 <section id="new" class="reveal"><div class="wrap">
   <div class="sh"><h2 class="serif" data-scramble>新作<small>New Release</small></h2><div class="rule"><i></i><b></b></div></div>
@@ -497,6 +542,24 @@ new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){o.disconnect();setTim
 (()=>{const as=[...$('rail').querySelectorAll('a')];const ids=as.map(a=>a.getAttribute('href').slice(1));
   const upd=()=>{let cur=ids[0];for(const id of ids){const el=$(id);if(el&&el.getBoundingClientRect().top<innerHeight*.45)cur=id}if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)cur=ids[ids.length-1];as.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+cur))};
   addEventListener('scroll',upd,{passive:true});upd();})();
+
+/* ---------- news countdown ---------- */
+(()=>{const REL=new Date('2026-12-12T00:00:00+09:00'),END=new Date('2026-12-18T23:59:59+09:00');
+  const N=$('news'),el={d:$('cd-d'),h:$('cd-h'),m:$('cd-m'),s:$('cd-s')},p2=n=>String(n).padStart(2,'0');let phase='';
+  const setTxt=(k,v)=>{const e=el[k];if(e.textContent===v)return;if(RM||!phase){e.textContent=v;return}e.classList.add('flip');setTimeout(()=>{e.textContent=v;e.classList.remove('flip')},180)};
+  const tick=()=>{const now=new Date();let ph,to;
+    if(now<REL){ph='pre';to=REL}else if(now<=END){ph='sale';to=END}else ph='done';
+    if(ph!==phase){
+      const buy=document.querySelector('a.btn.pri[href*="items/9320079"],a.btn.pri[data-buy]');if(buy){buy.dataset.buy=1;buy.href=ph==='pre'?'https://momijimanjuu.booth.pm/':'https://momijimanjuu.booth.pm/items/9320079'}
+      if(ph==='pre'){$('n-head').innerHTML='KC式ヘアブラシ＆ドライヤー<br><em>12月12日 発売</em>';$('n-lbl').textContent='発売まで';$('n-btn').firstChild.textContent='新作を見る';$('n-btn').href='#new';$('n-btn').removeAttribute('target')}
+      else{$('n-head').innerHTML='KC式ヘアブラシ＆ドライヤー<br><em>好評発売中</em>';$('n-btn').firstChild.textContent='BOOTHで見る';$('n-btn').href='https://momijimanjuu.booth.pm/items/9320079';$('n-btn').target='_blank';$('n-btn').rel='noopener'}
+      if(ph==='sale'){$('n-lbl').textContent='初回セール終了まで';$('n-sub').innerHTML='12/18まで初回セール ¥1,200 → <b>¥1,000</b>'}
+      if(ph==='done'){N.classList.add('done');$('n-sub').textContent='VRChat向けアバターギミック。BOOTHで販売中です。'}
+    }
+    if(to){const t=Math.max(0,Math.floor((to-now)/1000));setTxt('d',p2(Math.floor(t/86400)));setTxt('h',p2(Math.floor(t%86400/3600)));setTxt('m',p2(Math.floor(t%3600/60)));setTxt('s',p2(t%60))}
+    phase=ph};
+  tick();setInterval(tick,1000);
+  new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){N.classList.add('in');o.disconnect()}},{threshold:.25}).observe(N);})();
 
 /* ---------- video modal ---------- */
 (()=>{const d=$('vd'),f=$('vf');
